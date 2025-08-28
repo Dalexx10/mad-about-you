@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Letter for the love of my life💗💗💗</title>
+  <style>
+    :root{
+      --rosa-sobre: #f8b6c8;       /* Rosa pastel del sobre */
+      --rosa-claro: #fde6ee;       /* Rosa muy clarito para la carta */
+      --rosa-oscuro:#e794aa;       /* Borde/acentos */
+      --sombra: 0 10px 25px rgba(0,0,0,.12);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh; display:grid; place-items:center;
+      background-image: url('fondo.jpeg'); /* 👉 Reemplaza con tu imagen de fondo */
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+    }
+
+    .wrap{ width:min(620px, 92vw); }
+
+    .titulo{ text-align:center; margin-bottom:16px; color:#444; text-shadow:0 2px 4px rgba(255,255,255,.6); }
+
+    /* Tarjeta */
+    .card{
+      position:relative; border-radius:24px; padding:22px; background:rgba(255,255,255,0.7); box-shadow: var(--sombra);
+    }
+
+    /* --------- SOBRE ---------- */
+    .sobre{
+      position:relative; width:100%; aspect-ratio: 4/2.6; border-radius:20px; cursor:pointer;
+      outline:none; border:none; background:transparent; padding:0; display:block;
+    }
+
+    /* Cuerpo del sobre */
+    .sobre__cuerpo{
+      position:absolute; inset:0; border-radius:20px; overflow:hidden; box-shadow: var(--sombra);
+      background: var(--rosa-sobre);
+    }
+
+    /* Triángulos del sobre (pliegues) */
+    .sobre__pliegue-izq, .sobre__pliegue-der{
+      content:""; position:absolute; bottom:0; width:50%; height:60%;
+      background:linear-gradient(135deg, rgba(255,255,255,.18), rgba(0,0,0,.05));
+    }
+    .sobre__pliegue-izq{ left:0; clip-path: polygon(0 100%, 100% 0, 100% 100%); opacity:.55; }
+    .sobre__pliegue-der{ right:0; clip-path: polygon(0 0, 100% 100%, 0 100%); opacity:.55; }
+
+    /* Solapa (flap) */
+    .sobre__solapa{
+      position:absolute; top:0; left:0; right:0; height:62%; transform-origin: top center;
+      background: var(--rosa-sobre); border-top-left-radius:20px; border-top-right-radius:20px;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      box-shadow: inset 0 -12px 18px rgba(0,0,0,.05);
+      transition: transform .7s cubic-bezier(.2,.7,.2,1), filter .7s;
+      z-index:3;
+    }
+
+    /* Sello de emojis */
+    .sello{
+      position:absolute; left:50%; top:54%; transform: translate(-50%, -50%);
+      background:#fff; border:4px solid var(--rosa-oscuro); width:84px; height:84px; border-radius:999px;
+      display:grid; place-items:center; font-size:26px; line-height:1; box-shadow: var(--sombra);
+      user-select:none; pointer-events:none; z-index:4;
+      transition: opacity .5s ease;
+    }
+    .sello span{ display:block; letter-spacing:2px; }
+
+    /* Carta (contenido) */
+    .carta{
+      position:absolute; left:8%; right:8%; bottom:8%; top:18%;
+      background: var(--rosa-claro); border:2px solid var(--rosa-oscuro);
+      border-radius:18px; padding:16px; overflow:hidden; box-shadow: var(--sombra);
+      display:flex; flex-direction:column; gap:12px;
+      transform: translateY(16%); opacity:0; transition: transform .7s cubic-bezier(.2,.7,.2,1), opacity .6s;
+      z-index:2;
+    }
+
+    .carta__contenido{
+      position:relative; width:100%; height:100%; overflow:auto; border-radius:12px; padding:14px; background: rgba(255,255,255,.55);
+    }
+
+    .carta__contenido h2{ margin:0 0 8px; font-size:1.15rem; color:#444; }
+    .carta__contenido p{ margin:0 0 10px; color:#444; }
+
+    /* Imagen dentro de la carta */
+    .carta__contenido img{ width:100%; height:auto; display:block; border-radius:10px; border:1px solid rgba(0,0,0,.06); margin-top:10px; }
+
+    /* Estado abierto */
+    .sobre--abierto .sobre__solapa{ transform: rotateX(160deg); filter: brightness(.98); }
+    .sobre--abierto .carta{ transform: translateY(0); opacity:1; }
+    .sobre--abierto .sello{ opacity:0; }
+
+    /* Botón accesible invisible (para focus) */
+    .sobre:focus-visible{ outline: 3px dashed var(--rosa-oscuro); outline-offset: 6px; }
+
+    /* Pie de ayuda */
+    .hint{ text-align:center; color:#666; font-size:.95rem; margin-top:12px; text-shadow:0 1px 2px rgba(255,255,255,.8); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <!-- Botón del sobre -->
+      <button class="sobre" id="sobre" aria-expanded="false" aria-controls="carta" title="Abrir carta">
+        <div class="sobre__cuerpo"></div>
+        <div class="sobre__pliegue-izq"></div>
+        <div class="sobre__pliegue-der"></div>
+        <div class="sobre__solapa"></div>
+        <div class="sello" aria-hidden="true"><span>⭐💗❕</span></div>
+
+        <!-- Contenido de la carta -->
+        <section class="carta" id="carta" role="region" aria-label="Contenido de la carta">
+          <div class="carta__contenido">
+            <h2>Te amo muchisimo amor de mi vida💗💗💗⭐⭐</h2>
+            <p>Amor mio quiero decirte lo mucho que te amo mi niña, con una locura y fascinación extrema y completamente loca mi niña, quiero decirte unas cosas amorcito. Ante que nada estoy muy muy enamorado de ti mi vida, me siento tan feliz de la gran novia que tengo, porque tu mi amor eres la mejor mi vida, te amo muchísimo mi niña. Espero este sonando la canción jajaja, pero se llama mad about u, te la quiero dedicar, esta canción es tan tuya y mia, porque dice que somos dos enamorados, que intentan arrastrar el día a la noche, porque cuando estamos juntos parece que el reloj miente, porque hacemos mágico los momentos. Amor te amo muchisimo mi niña, me encantas y me fascinas estoy loco por ti, estoy tan enamorado de ti mi vida, pero no solo de ti, si no de nuestra relación. Porque amo nuestra conexión, estoy enamorado de nuestra comunicación que nos contemos todo amorcito, nuestra devoción y entrega amor mio, esas cosas nos hacen los mejores. Ver los videos de nuestras dates, solo me hace sentir afortunado, cuando recuerdo que antes de que tu lo digas yo lo pienso y yo lo digo me dejan suspirando y me hacen pensar las magicas palabras ¨somos, los mejores¨, porque mi vida lo somos, quien como nosotros?? exacto, solo nosotros amor mio. Te amo demasiado mi vida, te amo con toda mi alma 😭😭😭😭💗💗💗💗💗💗😭😭💗😭⭐💗⭐💗⭐💗😭⭐💗💗😭💗⭐. Quiero decirte que eres la mujer mas más más mas hermosa del mundo, me siento muy feliz por poder ser yo quien intente cambiar tus ideas negativas porque mi vida, eres mas que las ideas malas que alguna vez alguien te metió, pero amor mio. Tu eres la mujer mas más mas bonita del universo conocido y por conocer mi niña, amor you´re the most beautiful pretty woman in the world, amor mio me da miedo porque eres hermosa amor mio, le has gustado cientos y seguramente todavia (bots, ahora yo soy el bf 😭😭💗💗😭💗💗😝😝😝😝💗💗💗) pero ese no es el punto. AMOOOOOR eres the most beautiful woman in the world, eres asombrosamente bonita, eres hermosisima, eres guapisima amor mio. No necesitas de make up, porque esa carita es hermosamente perfecta, lo único que necesitas de make up es tu gloss para que yo te lo quite a besos amor mio, porque eres hermosa amor, eres pureza y arte puro, tu cuerpo es hermoso y perfecto, es woooow, es hermosamente perfecto amor mio, es wooow, es hermoso y perfecto. Amor yo amo tu bello y hermoso, porque no hay nada de malo en la perfección, porque tu eres más perfecta que la proporción aurea y mas, porque solo tu entras en esa categoria universal de las cosas más bellas y hermosas del mundo, eres hipnotizantemente hermosa y bella. Amor eres muy bonita y hermosa, eres lindisima, guapa, hermosa, bonita, gorgeus, eres lindisima amor de mi vida💗💗💗💗 amor mio me encantas y tu encanto no solo radica en ser the most beautiful woman in the world, radica en el mujeron que eres, tengo un orgullo y una admiración enorme por ti, porque dios mio, eres el mejor ser humano que hay en esta tierra, eres lindisima amor mio, me encantas demasiado mi vida, eres trabajadora, perseverante, eres adaptativa, eres valiente, resiliente, fuerte. Amor eres super inteligente, tienes un capital cultural inmenso, amor mio aparte eres super amigable sabes como ganarte a la gente, sabes trabajar en equipo, nahhh definitivamente tengo la mejor novia de este mundo. Eres la mejor mio, TE AMO MUCHISIMO y como parte del 11:11 quiero que sepas que siempre estaremos juntos, que todas nuetras promesas se van a cumplir. En unos años viviremos juntos, nos vamos a casar en Warwick, vamos a viajar por el mundo como novios, como prometidos y como esposos, vamos a ser muy felices juntos y vamos a estar siempre juntos. Para finalizar, quiero recordarte que te amo muchisimo, que eres la mejor, que siempre estare para ti, que siempre te amare, que siempre estaremos juntos, que somos un equipo y los mejores, te amo mi vida hermosa, te amo mucho mucho mucho canelita😭😭😭💗💗💗💗💗💗💗💗😭😭💗💗💗💗💗</p>
+            <img src="foto.jpeg" alt="Foto dentro de la carta" />
+<p class="firma">
+      Te amo con todo mi alma canelita, desde que llegaste a mi vida solo me la has sabido endulzar💗💗💗💗💗<br>
+      —Dave. O
+    </p>
+          </div>
+        </section>
+      </button>
+    </div>
+  </div>
+
+  <!-- 🎶 Música de fondo -->
+  <audio id="musica" autoplay loop>
+    <source src="song.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio HTML5.
+  </audio>
+
+  <script>
+    const sobre = document.getElementById('sobre');
+
+    function toggleSobre(){
+      const abierto = sobre.classList.toggle('sobre--abierto');
+      sobre.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+    }
+
+    sobre.addEventListener('click', toggleSobre);
+
+    document.addEventListener('click', (e)=>{
+      const clickDentro = sobre.contains(e.target);
+      if(!clickDentro && sobre.classList.contains('sobre--abierto')){
+        toggleSobre();
+      }
+    });
+  </script>
+</body>
+</html>
+
+
